@@ -8,6 +8,12 @@
     "jsx": "react-jsx",
     "allowJs": true,
 
+    // Path Aliases
+    "baseUrl": ".",
+    "paths": {
+      "@packages/service": ["./packages/service"]
+    },
+
     // Bundler mode
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,

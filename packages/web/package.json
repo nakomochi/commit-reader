@@ -1,5 +1,5 @@
 {
-	"name": "web",
+	"name": "@packages/web",
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
@@ -21,6 +21,7 @@
 		"svelte-check": "^4.3.2",
 		"tailwindcss": "^4.1.13",
 		"typescript": "^5.9.2",
-		"vite": "^7.1.7"
+		"vite": "^7.1.7",
+		"@packages/service": "workspace:*"
 	}
 }

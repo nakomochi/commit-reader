@@ -1,5 +1,6 @@
 {
-  "name": "service",
+  "name": "@packages/service",
+  "main": "src/index.ts",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
@@ -7,7 +8,8 @@
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
-    "hono": "^4.10.1"
+    "hono": "^4.10.1",
+    "valibot": "^1.1.0"
   },
   "devDependencies": {
     "wrangler": "^4.4.0"
