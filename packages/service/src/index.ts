@@ -48,6 +48,7 @@ const GithubCommitsResponseSchema = v.array(GithubCommitSchema);
 // Bindings are defined in wrangler.jsonc
 type Bindings = {
 	// e.g. DB: D1Database
+	GITHUB_TOKEN?: string;
 };
 
 const app = new Hono<{ Bindings: Bindings }>();
@@ -89,14 +90,16 @@ const route = app
 			query
 		)}&per_page=10`;
 
-		try {
-			const response = await fetch(githubApiUrl, {
-				headers: {
-					'User-Agent': 'commit-reader-app',
-					Accept: 'application/vnd.github.v3+json',
-				},
-			});
+		const headers: HeadersInit = {
+		      'User-Agent': 'commit-reader-app',
+		      Accept: 'application/vnd.github.v3+json',
+		    };
+		    if (c.env.GITHUB_TOKEN) {
+		      headers.Authorization = `Bearer ${c.env.GITHUB_TOKEN}`;
+		    }
 
+		try {
+		      const response = await fetch(githubApiUrl, { headers });
 			if (!response.ok) {
 				const errorBody = await response.json();
 				return c.json({ error: 'Failed to fetch from GitHub API', details: errorBody });
@@ -135,6 +138,7 @@ const route = app
 					headers: {
 						'User-Agent': 'commit-reader-app',
 						Accept: 'application/vnd.github.v3+json',
+						Authorization: c.env.GITHUB_TOKEN ? `Bearer ${c.env.GITHUB_TOKEN}` : '',
 					},
 				});
 
@@ -181,3 +185,4 @@ const route = app
 
 export default route;
 export type AppType = typeof route;
+
