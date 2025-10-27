@@ -2,7 +2,7 @@ import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { client } from '$lib/client';
 
-export const load: PageLoad = async ({ params, url }) => {
+export const load: PageLoad = async ({ params, url, fetch }) => {
 
 	const page = url.searchParams.get('page') || '1';
 	const perPage = url.searchParams.get('per_page') || '30'; // Match backend default
@@ -13,6 +13,8 @@ export const load: PageLoad = async ({ params, url }) => {
 			page: page,
 			per_page: perPage,
 		},
+	}, {
+		fetch: fetch
 	});
 
 	if (!res.ok) {

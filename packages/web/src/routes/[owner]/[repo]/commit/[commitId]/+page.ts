@@ -2,7 +2,7 @@ import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { client } from '$lib/client';
 
-export const load: PageLoad = async ({ params }) => {
+export const load: PageLoad = async ({ params, fetch }) => {
 
 	const res = await client.api.repos[':owner'][':repo'].trees[':commitId'].$get({
 		param: {
@@ -10,6 +10,8 @@ export const load: PageLoad = async ({ params }) => {
 			repo: params.repo,
 			commitId: params.commitId,
 		},
+	}, {
+		fetch: fetch
 	});
 
 	if (!res.ok) {
