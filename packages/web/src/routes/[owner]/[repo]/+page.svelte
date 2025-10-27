@@ -12,6 +12,27 @@
 			day: 'numeric',
 		});
 	}
+
+	// Helper to parse GitHub API pagination URLs
+	function getPageParamsFromUrl(url: string | null) {
+		if (!url) return null;
+		try {
+			console.log('Parsing pagination URL:', url);
+			const urlObj = new URL(url);
+			const page = urlObj.searchParams.get('page');
+			const per_page = urlObj.searchParams.get('per_page');
+			return { page, per_page };
+		} catch (e) {
+			console.error('Failed to parse pagination URL:', e);
+			return null;
+		}
+	}
+
+	const prevPageParams = getPageParamsFromUrl(data.prevPageUrl);
+	const nextPageParams = getPageParamsFromUrl(data.nextPageUrl);
+
+	const prevHref = prevPageParams ? `/${data.owner}/${data.repo}?page=${prevPageParams.page}&per_page=${prevPageParams.per_page}` : null;
+	const nextHref = nextPageParams ? `/${data.owner}/${data.repo}?page=${nextPageParams.page}&per_page=${nextPageParams.per_page}` : null;
 </script>
 
 <div class="p-4 md:p-8">
@@ -63,6 +84,11 @@
 					{/each}
 				</tbody>
 			</table>
+		</div>
+
+		<div class="join grid grid-cols-2 w-full mt-4">
+			<a href={prevHref} class="join-item btn btn-outline" class:btn-disabled={!prevHref}>Previous page</a>
+			<a href={nextHref} class="join-item btn btn-outline" class:btn-disabled={!nextHref}>Next page</a>
 		</div>
 	{:else}
 		<div class="alert alert-info">

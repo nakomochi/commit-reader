@@ -1,7 +1,5 @@
 {
   "name": "commit-reader",
-  "type": "module",
-  "private": true,
   "devDependencies": {
     "@biomejs/biome": "2.2.6",
     "@types/bun": "latest"
@@ -9,14 +7,19 @@
   "peerDependencies": {
     "typescript": "^5"
   },
-  "workspaces": [
-    "packages/*"
-  ],
+  "private": true,
   "scripts": {
     "dev": "bun run --filter '*' dev",
     "dev:web": "cd packages/web && bun run dev",
     "dev:service": "cd packages/service && bun run dev",
     "fix": "biome fix",
     "check": "biome check"
+  },
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {
+    "@lucide/svelte": "^0.546.0"
   }
 }
