@@ -1,0 +1,8 @@
+# Development environment variables for Cloudflare Workers
+# Copy this file to .dev.vars and fill in your actual values
+# .dev.vars is gitignored and should never be committed
+
+GITHUB_CLIENT_ID=your_github_client_id_here
+GITHUB_CLIENT_SECRET=your_github_client_secret_here
+JWT_SECRET=your_jwt_secret_here_change_me_to_random_string
+GITHUB_TOKEN=your_github_token_here_optional
